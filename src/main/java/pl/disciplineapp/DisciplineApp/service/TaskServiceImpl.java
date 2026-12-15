@@ -21,7 +21,7 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class TaskServiceImpl {
+public class TaskServiceImpl implements TaskService{
     private final TaskRepository taskRepository;
     private final ServiceValidator serviceValidator;
     private final MessageService messageService;

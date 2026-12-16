@@ -31,7 +31,8 @@ public class SpringSecurity {
                 .csrf(AbstractHttpConfigurer::disable)
                 .cors(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests((request) -> request
-                        .requestMatchers("/auth/**", "/error", "/CSS/**", "/js/**", "/images/**", "/webjars/**").permitAll()
+                        .requestMatchers("/auth/**", "/error", "/CSS/**", "/js/**", "/images/**", "/webjars/**")
+                        .permitAll()
                         .anyRequest().authenticated()
                 )
                 .httpBasic(Customizer.withDefaults())

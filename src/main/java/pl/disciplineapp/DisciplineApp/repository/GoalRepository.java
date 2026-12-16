@@ -15,7 +15,7 @@ public interface GoalRepository extends JpaRepository<Goal, Long> {
 
     Optional<Goal> findByGoalIdAndUser(Long goalId, User user);
 
-    @Query("SELECT g FROM goals g WHERE g.user = :user AND g.deadline <= :deadline")
+    @Query("SELECT g FROM Goal g WHERE g.user = :user AND g.deadline <= :deadline")
     List<Goal> findAllByUserAndDeadlineBefore(
             @Param("user") User user,
             @Param("deadline") LocalDateTime deadline

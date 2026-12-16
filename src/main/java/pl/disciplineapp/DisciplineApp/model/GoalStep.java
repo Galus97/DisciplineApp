@@ -39,8 +39,8 @@ public class GoalStep {
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
-    @OneToMany
-    @Column(name = "main_goal_id")
+    @ManyToOne
+    @JoinColumn(name = "main_goal_id")
     private Goal goal;
 
     @ManyToOne

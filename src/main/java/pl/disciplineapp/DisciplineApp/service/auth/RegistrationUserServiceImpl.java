@@ -19,14 +19,15 @@ public class RegistrationUserServiceImpl implements RegistrationUserService {
     private final UserRepository userRepository;
     private final RegisterValidator registerValidator;
     private final ServiceValidator serviceValidator;
+    private final UserMapper userMapper;
 
     @Transactional
     public UserResponse saveNewUser(UserRegistrationRequest userRequest) throws ValidationException {
         serviceValidator.throwIfRequestIsNull(userRequest, ErrorMessages.USER_REQUEST_IS_NULL);
 
         if(registerValidator.validateUser(userRequest).isEmpty()){
-            User user = UserMapper.toUserModel(userRequest);
-            return UserMapper.toUserResponse(userRepository.save(user));
+            User user = userMapper.toUserModel(userRequest);
+            return userMapper.toUserResponse(userRepository.save(user));
         } else {
             throw new ValidationException(registerValidator.validateUser(userRequest));
         }

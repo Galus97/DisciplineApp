@@ -25,18 +25,19 @@ public class TaskServiceImpl implements TaskService{
     private final TaskRepository taskRepository;
     private final ServiceValidator serviceValidator;
     private final MessageService messageService;
+    private final TaskMapper taskMapper;
 
     @Transactional(readOnly = true)
     public TaskResponse getTaskResponse(Long taskId, User user) {
         serviceValidator.throwIfIdIsNotValid(taskId, ErrorMessages.INVALID_TASK_ID);
-        return TaskMapper.toTaskResponse(getTaskOrThrowIfNotExist(taskId, user));
+        return taskMapper.toTaskResponse(getTaskOrThrowIfNotExist(taskId, user));
     }
 
     @Transactional
     public TaskResponse saveTask(TaskRequest taskRequest, User user) {
         serviceValidator.throwIfRequestIsNull(taskRequest, ErrorMessages.TASK_REQUEST_IS_NULL);
-        Task task = TaskMapper.toTaskModel(taskRequest, user);
-        return TaskMapper.toTaskResponse(taskRepository.save(task));
+        Task task = taskMapper.toTaskModel(taskRequest, user);
+        return taskMapper.toTaskResponse(taskRepository.save(task));
     }
 
     @Transactional
@@ -58,7 +59,7 @@ public class TaskServiceImpl implements TaskService{
         existingTask.setDeadline(LocalDateTime.parse(taskRequest.getDeadline()));
         existingTask.setUser(user);
 
-        return TaskMapper.toTaskResponse(taskRepository.save(existingTask));
+        return taskMapper.toTaskResponse(taskRepository.save(existingTask));
     }
 
     @Transactional(readOnly = true)
@@ -66,7 +67,7 @@ public class TaskServiceImpl implements TaskService{
         serviceValidator.throwIfIdIsNotValid(user.getUserId(), ErrorMessages.INVALID_USER_ID);
         return taskRepository.findAllByUser(user, pageable)
                 .stream()
-                .map(TaskMapper::toTaskResponse)
+                .map(taskMapper::toTaskResponse)
                 .toList();
     }
 
@@ -83,7 +84,7 @@ public class TaskServiceImpl implements TaskService{
             LocalDateTime toDateTime = LocalDateTime.parse(to);
             return taskRepository.findAllByUserAndCreatedAtBetween(user, fromDateTime, toDateTime, pageable)
                     .stream()
-                    .map(TaskMapper::toTaskResponse)
+                    .map(taskMapper::toTaskResponse)
                     .toList();
         } catch (DateTimeParseException e) {
             throw new IllegalArgumentException(ErrorMessages.INVALID_FORMAT_PARAMS);

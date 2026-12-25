@@ -35,10 +35,8 @@ public class Task {
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
-    @CreationTimestamp
     private LocalDateTime completedAt;
 
-    @CreationTimestamp
     private LocalDateTime deadline;
 
     @ManyToOne

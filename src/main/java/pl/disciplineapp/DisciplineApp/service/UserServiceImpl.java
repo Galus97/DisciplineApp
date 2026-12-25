@@ -21,11 +21,12 @@ public class UserServiceImpl implements UserService{
     private final MessageService messageService;
     private final PasswordEncoder passwordEncoder;
     private final ServiceValidator serviceValidator;
+    private final UserMapper userMapper;
 
     @Transactional(readOnly = true)
     public UserResponse getUserResponse(Long userId) {
         serviceValidator.throwIfIdIsNotValid(userId, ErrorMessages.INVALID_USER_ID);
-        return UserMapper.toUserResponse(getUserOrThrowIfNotExist(userId));
+        return userMapper.toUserResponse(getUserOrThrowIfNotExist(userId));
     }
 
     @Transactional
@@ -48,7 +49,7 @@ public class UserServiceImpl implements UserService{
             existingUser.setPassword(passwordEncoder.encode(userRequest.getPassword()));
         }
 
-        return UserMapper.toUserResponse(userRepository.save(existingUser));
+        return userMapper.toUserResponse(userRepository.save(existingUser));
     }
 
     public User getUserOrThrowIfNotExist(Long userId) {

@@ -22,22 +22,22 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ExpenseServiceImpl implements ExpenseService{
     private final ExpenseRepository expenseRepository;
-    private final UserService userService;
     private final ServiceValidator serviceValidator;
     private final MessageService messageService;
+    private final ExpenseMapper expenseMapper;
 
     @Transactional(readOnly = true)
     public ExpenseResponse getExpenseResponse(Long expenseId, User user) {
         serviceValidator.throwIfIdIsNotValid(expenseId, ErrorMessages.INVALID_EXPENSE_ID);
-        return ExpenseMapper.toExpenseResponse(getExpenseOrThrowIfNotExist(expenseId, user));
+        return expenseMapper.toExpenseResponse(getExpenseOrThrowIfNotExist(expenseId, user));
     }
 
     @Transactional
     public ExpenseResponse saveExpense(ExpenseRequest expenseRequest, User user) {
         serviceValidator.throwIfRequestIsNull(expenseRequest, ErrorMessages.EXPENSE_REQUEST_IS_NULL);
-        Expense expense = expenseRepository.save(ExpenseMapper.toExpenseModel(expenseRequest, user));
+        Expense expense = expenseRepository.save(expenseMapper.toExpenseModel(expenseRequest, user));
 
-        return ExpenseMapper.toExpenseResponse(expense);
+        return expenseMapper.toExpenseResponse(expense);
     }
 
     @Transactional
@@ -58,7 +58,7 @@ public class ExpenseServiceImpl implements ExpenseService{
         existingExpense.setQuantity(expenseRequest.getQuantity());
         existingExpense.setUnitPrice(expenseRequest.getUnitPrice());
 
-        return ExpenseMapper.toExpenseResponse(expenseRepository.save(existingExpense));
+        return expenseMapper.toExpenseResponse(expenseRepository.save(existingExpense));
     }
 
     @Transactional(readOnly = true)
@@ -67,7 +67,7 @@ public class ExpenseServiceImpl implements ExpenseService{
 
         return expenseRepository.findAllByUser(user)
                 .stream()
-                .map(ExpenseMapper::toExpenseResponse)
+                .map(expenseMapper::toExpenseResponse)
                 .toList();
     }
 
@@ -85,7 +85,7 @@ public class ExpenseServiceImpl implements ExpenseService{
 
             return expenseRepository.findAllByUserAndCreatedAtBetween(user, fromDateTime, toDateTime)
                     .stream()
-                    .map(ExpenseMapper::toExpenseResponse)
+                    .map(expenseMapper::toExpenseResponse)
                     .toList();
         } catch (DateTimeParseException e) {
             throw new IllegalArgumentException(ErrorMessages.INVALID_FORMAT_PARAMS);

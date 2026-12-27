@@ -1,34 +1,19 @@
 package pl.disciplineapp.DisciplineApp.mapper;
 
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import pl.disciplineapp.DisciplineApp.configuration.MapperConfig;
 import pl.disciplineapp.DisciplineApp.dto.request.InvestmentRequest;
 import pl.disciplineapp.DisciplineApp.dto.response.InvestmentResponse;
 import pl.disciplineapp.DisciplineApp.model.Investment;
 import pl.disciplineapp.DisciplineApp.model.User;
 
-@Component
-public class InvestmentMapper {
+@Mapper(config = MapperConfig.class)
+public interface InvestmentMapper {
 
-    public static InvestmentResponse toInvestmentResponse(Investment investment) {
-        return new InvestmentResponse(
-                investment.getInvestmentId(),
-                investment.getInvestmentType(),
-                investment.getTotalValue(),
-                investment.getQuantity(),
-                investment.getUnitPrice(),
-                investment.getCreatedAt(),
-                investment.getUser().getUserId()
-        );
-    }
+    InvestmentResponse toInvestmentResponse(Investment investment);
 
-    public static Investment toInvestmentModel(InvestmentRequest investmentRequest, User user) {
-        return Investment.builder()
-                .investmentId(investmentRequest.getInvestmentId())
-                .investmentType(investmentRequest.getInvestmentType())
-                .totalValue(investmentRequest.getTotalValue())
-                .quantity(investmentRequest.getQuantity())
-                .unitPrice(investmentRequest.getUnitPrice())
-                .user(user)
-                .build();
-    }
+    @Mapping(target = "investmentId", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    Investment toInvestmentModel(InvestmentRequest investmentRequest, User user);
 }

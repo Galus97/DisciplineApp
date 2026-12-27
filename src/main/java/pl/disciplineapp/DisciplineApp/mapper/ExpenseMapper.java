@@ -1,36 +1,19 @@
 package pl.disciplineapp.DisciplineApp.mapper;
 
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import pl.disciplineapp.DisciplineApp.configuration.MapperConfig;
 import pl.disciplineapp.DisciplineApp.dto.request.ExpenseRequest;
 import pl.disciplineapp.DisciplineApp.dto.response.ExpenseResponse;
 import pl.disciplineapp.DisciplineApp.model.Expense;
 import pl.disciplineapp.DisciplineApp.model.User;
 
-@Component
-public class ExpenseMapper {
+@Mapper(config = MapperConfig.class)
+public interface ExpenseMapper {
 
-    public static ExpenseResponse toExpenseResponse(Expense expense) {
-        return new ExpenseResponse(
-                expense.getExpenseId(),
-                expense.getExpenseType(),
-                expense.getExpenseDescription(),
-                expense.getTotalValue(),
-                expense.getQuantity(),
-                expense.getUnitPrice(),
-                expense.getCreatedAt(),
-                expense.getUser() != null ? expense.getUser().getUserId() : null
-        );
-    }
+    ExpenseResponse toExpenseResponse(Expense expense);
 
-    public static Expense toExpenseModel(ExpenseRequest expenseRequest, User user) {
-        return Expense.builder()
-                .expenseId(expenseRequest.getExpenseId())
-                .expenseType(expenseRequest.getExpenseType())
-                .expenseDescription(expenseRequest.getExpenseDescription())
-                .totalValue(expenseRequest.getTotalValue())
-                .quantity(expenseRequest.getQuantity())
-                .unitPrice(expenseRequest.getUnitPrice())
-                .user(user)
-                .build();
-    }
+    @Mapping(target = "expenseId", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    Expense toExpenseModel(ExpenseRequest expenseRequest, User user);
 }

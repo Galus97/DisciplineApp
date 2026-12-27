@@ -32,7 +32,6 @@ public class Goal {
 
     private String goalDescription;
 
-    @CreationTimestamp
     private LocalDateTime deadline;
 
     @CreationTimestamp

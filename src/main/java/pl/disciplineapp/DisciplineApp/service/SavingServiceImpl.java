@@ -25,20 +25,21 @@ public class SavingServiceImpl implements SavingService{
     private final SavingRepository savingRepository;
     private final MessageService messageService;
     private final ServiceValidator serviceValidator;
+    private final SavingMapper savingMapper;
 
     @Transactional(readOnly = true)
     public SavingResponse getSavingResponse(Long savingId, User user) {
         serviceValidator.throwIfIdIsNotValid(savingId, ErrorMessages.INVALID_SAVING_ID);
 
-        return SavingMapper.toSavingResponse(getSavingOrThrowIfNotExist(savingId, user));
+        return savingMapper.toSavingResponse(getSavingOrThrowIfNotExist(savingId, user));
     }
 
     @Transactional
     public SavingResponse saveSaving(SavingRequest savingRequest, User user) {
         serviceValidator.throwIfRequestIsNull(savingRequest, ErrorMessages.SAVING_REQUEST_IS_NULL);
-        Saving saving = SavingMapper.toSavingModel(savingRequest, user);
+        Saving saving = savingMapper.toSavingModel(savingRequest, user);
 
-        return SavingMapper.toSavingResponse(savingRepository.save(saving));
+        return savingMapper.toSavingResponse(savingRepository.save(saving));
     }
 
     @Transactional
@@ -60,7 +61,7 @@ public class SavingServiceImpl implements SavingService{
         existingSaving.setUnitPrice(savingRequest.getUnitPrice());
         existingSaving.setUser(user);
 
-        return SavingMapper.toSavingResponse(savingRepository.save(existingSaving));
+        return savingMapper.toSavingResponse(savingRepository.save(existingSaving));
     }
 
     @Transactional(readOnly = true)
@@ -69,7 +70,7 @@ public class SavingServiceImpl implements SavingService{
 
         return savingRepository.findAllByUser(user, pageable)
                 .stream()
-                .map(SavingMapper::toSavingResponse)
+                .map(savingMapper::toSavingResponse)
                 .toList();
     }
 
@@ -86,7 +87,7 @@ public class SavingServiceImpl implements SavingService{
             LocalDateTime toDateTime = LocalDateTime.parse(to);
             return savingRepository.findAllByUserAndCreatedAtBetween(user, fromDateTime, toDateTime, pageable)
                     .stream()
-                    .map(SavingMapper::toSavingResponse)
+                    .map(savingMapper::toSavingResponse)
                     .toList();
         } catch (DateTimeParseException e) {
             throw new IllegalArgumentException(ErrorMessages.INVALID_FORMAT_PARAMS);

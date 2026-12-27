@@ -25,19 +25,20 @@ public class InvestmentServiceImpl implements InvestmentService {
     private final UserService userService;
     private final MessageService messageService;
     private final ServiceValidator serviceValidator;
+    private final InvestmentMapper investmentMapper;
 
     @Transactional(readOnly = true)
     public InvestmentResponse getInvestment(Long investmentId, User user) {
         serviceValidator.throwIfIdIsNotValid(investmentId, ErrorMessages.INVALID_INVESTMENT_ID);
 
-        return InvestmentMapper.toInvestmentResponse(getInvestmentOrThrowIfNotExist(investmentId, user));
+        return investmentMapper.toInvestmentResponse(getInvestmentOrThrowIfNotExist(investmentId, user));
     }
 
     @Transactional
     public InvestmentResponse saveInvestment(InvestmentRequest investmentRequest, User user) {
         serviceValidator.throwIfRequestIsNull(investmentRequest, ErrorMessages.INVESTMENT_REQUEST_IS_NULL);
-        Investment investment = investmentRepository.save(InvestmentMapper.toInvestmentModel(investmentRequest, user));
-        return InvestmentMapper.toInvestmentResponse(investment);
+        Investment investment = investmentRepository.save(investmentMapper.toInvestmentModel(investmentRequest, user));
+        return investmentMapper.toInvestmentResponse(investment);
     }
 
     @Transactional
@@ -52,7 +53,7 @@ public class InvestmentServiceImpl implements InvestmentService {
         existingInvestment.setUnitPrice(investmentRequest.getUnitPrice());
         existingInvestment.setUser(userService.getUserOrThrowIfNotExist(investmentRequest.getUserId()));
 
-        return InvestmentMapper.toInvestmentResponse(investmentRepository.save(existingInvestment));
+        return investmentMapper.toInvestmentResponse(investmentRepository.save(existingInvestment));
     }
 
     @Transactional
@@ -67,7 +68,7 @@ public class InvestmentServiceImpl implements InvestmentService {
 
         return investmentRepository.findAllByUser(user)
                 .stream()
-                .map(InvestmentMapper::toInvestmentResponse)
+                .map(investmentMapper::toInvestmentResponse)
                 .toList();
     }
 
@@ -84,7 +85,7 @@ public class InvestmentServiceImpl implements InvestmentService {
 
             return investmentRepository.findAllByUserIdAndCreatedAtBetween(user, fromDateTime, toDateTime)
                     .stream()
-                    .map(InvestmentMapper::toInvestmentResponse)
+                    .map(investmentMapper::toInvestmentResponse)
                     .toList();
 
         } catch (DateTimeParseException e) {

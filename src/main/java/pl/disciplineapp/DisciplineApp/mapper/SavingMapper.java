@@ -13,7 +13,7 @@ public interface SavingMapper {
 
     SavingResponse toSavingResponse(Saving saving);
 
-    @Mapping(target = "saving_id", ignore = true)
+    @Mapping(target = "savingId", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     Saving toSavingModel(SavingRequest savingRequest, User user);
 }

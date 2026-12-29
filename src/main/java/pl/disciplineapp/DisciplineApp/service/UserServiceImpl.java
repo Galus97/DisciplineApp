@@ -24,18 +24,21 @@ public class UserServiceImpl implements UserService{
     private final UserMapper userMapper;
 
     @Transactional(readOnly = true)
+    @Override
     public UserResponse getUserResponse(Long userId) {
         serviceValidator.throwIfIdIsNotValid(userId, ErrorMessages.INVALID_USER_ID);
         return userMapper.toUserResponse(getUserOrThrowIfNotExist(userId));
     }
 
     @Transactional
+    @Override
     public void deleteUser(Long userId) {
         serviceValidator.throwIfIdIsNotValid(userId, ErrorMessages.INVALID_USER_ID);
         userRepository.delete(getUserOrThrowIfNotExist(userId));
     }
 
     @Transactional
+    @Override
     public UserResponse updateUser(UserRequest userRequest) {
         serviceValidator.throwIfRequestIsNull(userRequest, ErrorMessages.USER_REQUEST_IS_NULL);
         serviceValidator.throwIfIdIsNotValid(userRequest.getUserId(), ErrorMessages.INVALID_USER_ID);

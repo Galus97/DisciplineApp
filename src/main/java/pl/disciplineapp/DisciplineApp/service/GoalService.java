@@ -1,13 +1,11 @@
 package pl.disciplineapp.DisciplineApp.service;
 
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import pl.disciplineapp.DisciplineApp.mapper.GoalMapper;
-import pl.disciplineapp.DisciplineApp.repository.GoalRepository;
+import pl.disciplineapp.DisciplineApp.dto.request.GoalRequest;
+import pl.disciplineapp.DisciplineApp.dto.response.GoalResponse;
+import pl.disciplineapp.DisciplineApp.model.User;
 
-@Service
-@RequiredArgsConstructor
-public class GoalService {
-    private final GoalRepository goalRepository;
-    private final GoalMapper goalMapper;
+public interface GoalService {
+    GoalResponse saveGoal(GoalRequest goalRequest, User user);
+
+    GoalResponse getGoal(Long goalId, User user);
 }

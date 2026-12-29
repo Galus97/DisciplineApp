@@ -19,17 +19,22 @@ public final class ErrorMessages {
     public static final String TASK_NOT_FOUND = "error.taskNotFound";
 
     //Savings
-    public static final String INVALID_SAVING_ID= "error.invalidSavingId";
+    public static final String INVALID_SAVING_ID = "error.invalidSavingId";
     public static final String SAVING_NOT_FOUND = "error.savingNotFound";
     public static final String SAVING_REQUEST_IS_NULL = "error.savingRequestIsNull";
 
     //Expense
-    public static final String INVALID_EXPENSE_ID= "error.invalidExpenseId";
+    public static final String INVALID_EXPENSE_ID = "error.invalidExpenseId";
     public static final String EXPENSE_NOT_FOUND = "error.expenseNotFound";
     public static final String EXPENSE_REQUEST_IS_NULL = "error.expenseRequestIsNull";
 
     //Invest
-    public static final String INVALID_INVESTMENT_ID= "error.invalidInvestmentId";
+    public static final String INVALID_INVESTMENT_ID = "error.invalidInvestmentId";
     public static final String INVESTMENT_NOT_FOUND = "error.investmentNotFound";
     public static final String INVESTMENT_REQUEST_IS_NULL = "error.investmentRequestIsNull";
+
+    //Goal
+    public static final String GOAL_REQUEST_IS_NULL = "error.goalRequestIsNull";
+    public static final String INVALID_GOAL_ID = "error.invalidGoalId";
+    public static final String GOAL_NOT_FOUND = "error.goalNotFound";
 }

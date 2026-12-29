@@ -52,6 +52,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return getMapResponseEntity(e);
     }
 
+    @ExceptionHandler(GoalNotFoundException.class)
+    public ResponseEntity<Map<String, String>> handleGoalNotFoundException(GoalNotFoundException e) {
+        return getMapResponseEntity(e);
+    }
+
     private static ResponseEntity<Map<String, String>> getMapResponseEntity(RuntimeException exception) {
         Map<String, String> response = new HashMap<>();
         response.put(ErrorMessages.ERROR,  exception.getMessage());
